@@ -11,7 +11,7 @@ export default function ThankYou() {
   return (
     <SimpleLayout
       title="상담 신청이 접수되었습니다."
-      intro="24시간 내에 연락드리겠습니다. 급한 문의는 전화로 부탁드립니다."
+      intro="남겨 주신 연락처로 세무사가 직접 연락드리겠습니다. 통화 가능한 시간을 적어 주셨다면 그 시간에 맞춰 연락드립니다."
     />
   )
 }

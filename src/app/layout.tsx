@@ -7,11 +7,11 @@ import '@/styles/tailwind.css'
 
 export const metadata: Metadata = {
   title: {
-    template: '%s - [세무사 이름]',
-    default: '[세무사 이름] | 신뢰할 수 있는 세무 파트너',
+    template: '%s - 이준영 세무회계사무소',
+    default: '이준영 세무회계사무소 | 전국 비대면 세무 신고',
   },
   description:
-    'Lorem ipsum dolor sit amet, consectetur adipiscing elit. 종합소득세, 법인세, 부가가치세 신고부터 절세 컨설팅까지. 무료 상담 신청하세요.',
+    '개인사업자와 소규모 법인의 부가가치세·종합소득세·법인세 신고와 기장. 전국 어디서나 비대면으로 상담합니다.',
   keywords: ['세무사', '종합소득세', '법인세', '부가가치세', '절세', '세무상담'],
   alternates: {
     types: {
