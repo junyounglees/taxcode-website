@@ -58,7 +58,7 @@ function CheckIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
 function Article({ article }: { article: ArticleWithSlug }) {
   return (
     <Card as="article">
-      <Card.Title href={`/articles/${article.slug}`}>
+      <Card.Title href={`/blog/${article.slug}`}>
         {article.title}
       </Card.Title>
       <Card.Eyebrow as="time" dateTime={article.date} decorate>
@@ -287,6 +287,19 @@ export default async function Home() {
       <Container className="mt-24 md:mt-28" id="consultation">
         <div className="mx-auto grid max-w-xl grid-cols-1 gap-y-20 lg:max-w-none lg:grid-cols-2">
           <div className="flex flex-col gap-16">
+            {articles.length > 0 && (
+              <div className="flex items-baseline justify-between">
+                <h2 className="text-2xl font-bold tracking-tight text-zinc-800 dark:text-zinc-100">
+                  최근 글
+                </h2>
+                <Link
+                  href="/blog"
+                  className="text-sm font-medium text-teal-500 hover:text-teal-600"
+                >
+                  전체 보기 →
+                </Link>
+              </div>
+            )}
             {articles.length > 0 ? (
               articles.map((article) => (
                 <Article key={article.slug} article={article} />

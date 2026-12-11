@@ -6,7 +6,13 @@ import remarkGfm from 'remark-gfm'
 const nextConfig = {
   pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'mdx'],
   outputFileTracingIncludes: {
-    '/articles/*': ['./src/app/articles/**/*.mdx'],
+    '/blog/*': ['./src/app/blog/**/*.mdx'],
+  },
+  async redirects() {
+    return [
+      { source: '/articles', destination: '/blog', permanent: true },
+      { source: '/articles/:path*', destination: '/blog/:path*', permanent: true },
+    ]
   },
 }
 

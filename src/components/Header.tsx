@@ -122,7 +122,7 @@ function MobileNavigation(
         <nav className="mt-6">
           <ul className="-my-2 divide-y divide-zinc-100 text-base text-zinc-800 dark:divide-zinc-100/5 dark:text-zinc-300">
             <MobileNavItem href="/about">소개</MobileNavItem>
-            <MobileNavItem href="/articles">블로그</MobileNavItem>
+            <MobileNavItem href="/blog">블로그</MobileNavItem>
             <MobileNavItem href="/#consultation">상담 신청</MobileNavItem>
           </ul>
         </nav>
@@ -145,7 +145,7 @@ function NavItem({
       <Link
         href={href}
         className={clsx(
-          'relative block px-3 py-2 transition',
+          'relative block px-3 py-2 whitespace-nowrap transition',
           isActive
             ? 'text-teal-500 dark:text-teal-400'
             : 'hover:text-teal-500 dark:hover:text-teal-400',
@@ -165,7 +165,7 @@ function DesktopNavigation(props: React.ComponentPropsWithoutRef<'nav'>) {
     <nav {...props}>
       <ul className="flex rounded-lg bg-white px-3 text-sm font-medium text-zinc-800 ring-1 ring-zinc-200 dark:bg-zinc-900 dark:text-zinc-200 dark:ring-zinc-800">
         <NavItem href="/about">소개</NavItem>
-        <NavItem href="/articles">블로그</NavItem>
+        <NavItem href="/blog">블로그</NavItem>
         <NavItem href="/#consultation">상담 신청</NavItem>
       </ul>
     </nav>
@@ -420,7 +420,7 @@ export function Header() {
                   </AvatarContainer>
                 )}
               </div>
-              <div className="flex flex-1 justify-end md:justify-center">
+              <div className="flex flex-1 shrink-0 justify-end md:justify-center">
                 <MobileNavigation className="pointer-events-auto md:hidden" />
                 <DesktopNavigation className="pointer-events-auto hidden md:block" />
               </div>

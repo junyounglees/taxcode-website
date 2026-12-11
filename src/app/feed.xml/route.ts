@@ -10,13 +10,12 @@ export async function GET(req: Request) {
   }
 
   let author = {
-    name: 'Spencer Sharp',
-    email: 'spencer@planetaria.tech',
+    name: 'TaxCode',
   }
 
   let feed = new Feed({
-    title: author.name,
-    description: 'Your blog description',
+    title: 'TaxCode 세무 실무 블로그',
+    description: '부가세·원천세·종합소득세·법인세 실무 정보',
     author,
     id: siteUrl,
     link: siteUrl,
@@ -29,17 +28,17 @@ export async function GET(req: Request) {
   })
 
   let articleIds = require
-    .context('../articles', true, /\/page\.mdx$/)
+    .context('../blog', true, /\/page\.mdx$/)
     .keys()
     .filter((key) => key.startsWith('./'))
     .map((key) => key.slice(2).replace(/\/page\.mdx$/, ''))
 
   for (let id of articleIds) {
-    let url = String(new URL(`/articles/${id}`, req.url))
+    let url = String(new URL(`/blog/${id}`, req.url))
     let html = await (await fetch(url)).text()
     let $ = cheerio.load(html)
 
-    let publicUrl = `${siteUrl}/articles/${id}`
+    let publicUrl = `${siteUrl}/blog/${id}`
     let article = $('article').first()
     let title = article.find('h1').first().text()
     let date = article.find('time').first().attr('datetime')

@@ -3,15 +3,15 @@ import { type Metadata } from 'next'
 import { SimpleLayout } from '@/components/SimpleLayout'
 
 export const metadata: Metadata = {
-  title: 'You’re subscribed',
-  description: 'Thanks for subscribing to my newsletter.',
+  title: '상담 신청 완료',
+  description: '상담 신청이 접수되었습니다.',
 }
 
 export default function ThankYou() {
   return (
     <SimpleLayout
-      title="Thanks for subscribing."
-      intro="I’ll send you an email any time I publish a new blog post, release a new project, or have anything interesting to share that I think you’d want to hear about. You can unsubscribe at any time, no hard feelings."
+      title="상담 신청이 접수되었습니다."
+      intro="24시간 내에 연락드리겠습니다. 급한 문의는 전화로 부탁드립니다."
     />
   )
 }
