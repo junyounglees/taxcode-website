@@ -20,7 +20,18 @@ function PhoneIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   )
 }
 
-export function ConsultationForm() {
+function today() {
+  const d = new Date(Date.now() + 9 * 3600 * 1000)
+  return d.toISOString().slice(0, 10)
+}
+
+export function ConsultationForm({
+  defaultTopic = '',
+  title = '상담 신청',
+}: {
+  defaultTopic?: string
+  title?: string
+}) {
   const router = useRouter()
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
@@ -44,6 +55,9 @@ export function ConsultationForm() {
           industry: form.get('industry'),
           callTime: form.get('callTime'),
           message: form.get('message'),
+          salesRange: form.get('salesRange'),
+          preferredDate: form.get('preferredDate'),
+          preferredSlot: form.get('preferredSlot'),
           consent: form.get('consent') === 'on',
           website: form.get('website'),
           source,
@@ -54,7 +68,8 @@ export function ConsultationForm() {
         setError(data.error ?? '접수 중 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.')
         return
       }
-      router.push('/thank-you')
+      const t = String(form.get('taxType') ?? '')
+      router.push(t ? `/thank-you?t=${encodeURIComponent(t)}` : '/thank-you')
     } catch {
       setError('네트워크 문제로 접수하지 못했습니다. 잠시 후 다시 시도해 주세요.')
     } finally {
@@ -69,7 +84,7 @@ export function ConsultationForm() {
     >
       <h2 className="flex text-sm font-semibold text-zinc-900 dark:text-zinc-100">
         <PhoneIcon className="h-6 w-6 flex-none" />
-        <span className="ml-3">상담 신청</span>
+        <span className="ml-3">{title}</span>
       </h2>
       <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
         전국 어디서나 비대면으로 상담합니다. 남겨 주신 연락처로 세무사가 직접
@@ -79,7 +94,7 @@ export function ConsultationForm() {
         <input name="name" type="text" placeholder="성함" aria-label="성함" required maxLength={50} className={inputClass} />
         <input name="phone" type="tel" inputMode="tel" placeholder="연락처 (예: 010-1234-5678)" aria-label="연락처" required maxLength={20} className={inputClass} />
         <input name="email" type="email" placeholder="이메일 (선택)" aria-label="이메일" maxLength={100} className={inputClass} />
-        <select name="topic" aria-label="상담 유형" required defaultValue="" className={`${inputClass} text-zinc-600`}>
+        <select name="topic" aria-label="상담 유형" required defaultValue={defaultTopic} className={`${inputClass} text-zinc-600`}>
           <option value="" disabled>상담 유형 선택</option>
           <option value="부가가치세">부가가치세</option>
           <option value="종합소득세">종합소득세</option>
@@ -94,8 +109,29 @@ export function ConsultationForm() {
           <option value="2026년 중 바뀜">2026년 중에 바뀜</option>
           <option value="모름">잘 모름</option>
         </select>
+        <select name="salesRange" aria-label="2026년 매출" defaultValue="" className={`${inputClass} text-zinc-600`}>
+          <option value="">2026년 매출 대략 (선택)</option>
+          <option value="5천만원 미만">5천만원 미만</option>
+          <option value="5천만~1억 400만원">5천만~1억 400만원</option>
+          <option value="1억 400만원 이상">1억 400만원 이상</option>
+          <option value="모름">잘 모름</option>
+        </select>
         <input name="industry" type="text" placeholder="업종 (예: 음식점, 학원, 온라인 판매)" aria-label="업종" maxLength={50} className={inputClass} />
-        <input name="callTime" type="text" placeholder="통화 가능한 시간 (선택)" aria-label="통화 가능한 시간" maxLength={50} className={inputClass} />
+        <div className="grid grid-cols-2 gap-3">
+          <label className="text-xs text-zinc-500 dark:text-zinc-400">
+            희망 상담일 (선택)
+            <input name="preferredDate" type="date" aria-label="희망 상담일" min={today()} max="2027-01-25" className={`${inputClass} mt-1`} />
+          </label>
+          <label className="text-xs text-zinc-500 dark:text-zinc-400">
+            희망 시간대 (선택)
+            <select name="preferredSlot" aria-label="희망 시간대" defaultValue="" className={`${inputClass} mt-1 text-zinc-600`}>
+              <option value="">선택 안 함</option>
+              <option value="오전(9~12시)">오전 9~12시</option>
+              <option value="오후(13~18시)">오후 1~6시</option>
+              <option value="저녁(18~20시)">저녁 6~8시</option>
+            </select>
+          </label>
+        </div>
         <textarea name="message" rows={3} placeholder="문의 내용 (선택)" aria-label="문의 내용" maxLength={2000} className={inputClass} />
         {/* 자동 등록 방지용 숨김 칸 */}
         <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />

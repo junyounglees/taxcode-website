@@ -17,10 +17,15 @@ const F = {
   source: 'fldfvxqV8Nk1HKQJ5',
   receivedAt: 'fldZL5rzZjyMjDfgE',
   status: 'fld1vQJ1vO0NhoX4m',
+  salesRange: 'fld0YvQi4HnUch7oZ',
+  preferredDate: 'fldwjz4uJcmZsmM2H',
+  preferredSlot: 'fld3LPGivYeOK6LV9',
 } as const
 
 const TOPICS = ['부가가치세', '종합소득세', '법인세', '창업/사업자등록', '기타']
 const TAX_TYPES = ['일반', '간이', '2026년 중 바뀜', '모름']
+const SALES_RANGES = ['5천만원 미만', '5천만~1억 400만원', '1억 400만원 이상', '모름']
+const SLOTS = ['오전(9~12시)', '오후(13~18시)', '저녁(18~20시)']
 
 function text(v: unknown, max: number): string {
   return typeof v === 'string' ? v.trim().slice(0, max) : ''
@@ -49,6 +54,9 @@ export async function POST(request: Request) {
   const message = text(body.message, 2000)
   const source = text(body.source, 50)
   const consent = body.consent === true
+  const salesRange = text(body.salesRange, 30)
+  const preferredDate = text(body.preferredDate, 10)
+  const preferredSlot = text(body.preferredSlot, 30)
 
   const digits = phone.replace(/-/g, '')
   if (!name) return NextResponse.json({ error: '성함을 입력해 주세요.' }, { status: 400 })
@@ -60,6 +68,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: '상담 유형을 선택해 주세요.' }, { status: 400 })
   if (taxType && !TAX_TYPES.includes(taxType))
     return NextResponse.json({ error: '과세유형을 다시 선택해 주세요.' }, { status: 400 })
+  if (salesRange && !SALES_RANGES.includes(salesRange))
+    return NextResponse.json({ error: '매출 구간을 다시 선택해 주세요.' }, { status: 400 })
+  if (preferredDate && !/^\d{4}-\d{2}-\d{2}$/.test(preferredDate))
+    return NextResponse.json({ error: '희망 상담일을 다시 선택해 주세요.' }, { status: 400 })
+  if (preferredSlot && !SLOTS.includes(preferredSlot))
+    return NextResponse.json({ error: '희망 시간대를 다시 선택해 주세요.' }, { status: 400 })
   if (!consent)
     return NextResponse.json({ error: '연락 수신에 동의해 주셔야 접수할 수 있습니다.' }, { status: 400 })
 
@@ -86,6 +100,9 @@ export async function POST(request: Request) {
   if (callTime) fields[F.callTime] = callTime
   if (message) fields[F.message] = message
   if (source) fields[F.source] = source
+  if (salesRange) fields[F.salesRange] = salesRange
+  if (preferredDate) fields[F.preferredDate] = preferredDate
+  if (preferredSlot) fields[F.preferredSlot] = preferredSlot
 
   const res = await fetch(`https://api.airtable.com/v0/${BASE_ID}/${TABLE_ID}`, {
     method: 'POST',
